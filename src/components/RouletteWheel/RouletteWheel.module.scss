@@ -1,0 +1,190 @@
+@use "../../styles/variables" as *;
+
+.wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &[data-size="small"] {
+    .wheel {
+      width: 96px;
+      height: 96px;
+    }
+
+    .outerRing {
+      inset: -8px;
+    }
+
+    .pointer {
+      top: -6px;
+      width: 10px;
+      height: 14px;
+    }
+  }
+
+  &[data-size="hero"] {
+    .wheel {
+      width: min(280px, 68vw);
+      height: min(280px, 68vw);
+    }
+
+    .outerRing {
+      inset: -14px;
+    }
+
+    .pointer {
+      top: -10px;
+      width: 14px;
+      height: 20px;
+    }
+  }
+
+  &[data-size="large"] {
+    .wheel {
+      width: min(360px, 75vw);
+      height: min(360px, 75vw);
+    }
+
+    .outerRing {
+      inset: -18px;
+    }
+
+    .pointer {
+      top: -12px;
+      width: 16px;
+      height: 24px;
+    }
+  }
+
+  &:not([data-spinning="true"]) .wheel {
+    animation: idleDrift 30s linear infinite;
+  }
+
+  &[data-spinning="true"] .wheel {
+    animation: spinWheel $spin-duration cubic-bezier(0.12, 0.8, 0.2, 1) forwards;
+  }
+
+  &[data-spinning="true"] .outerRing {
+    animation: ringGlow 2.5s ease-in-out infinite;
+  }
+}
+
+.outerRing {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba($color-gold, 0.2);
+  box-shadow:
+    0 0 24px rgba($color-gold, 0.08),
+    inset 0 0 12px rgba($color-gold, 0.04);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wheel {
+  position: relative;
+  border-radius: 50%;
+  z-index: 1;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 24px 48px rgba(0, 0, 0, 0.5),
+    0 0 60px rgba($color-accent, 0.08);
+}
+
+.segments {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from -90deg,
+    $color-accent 0deg 12deg,
+    $color-surface 12deg 24deg
+  );
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.45);
+}
+
+.innerRing {
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  border: 1px solid rgba($color-gold, 0.25);
+  box-shadow:
+    inset 0 0 16px rgba(0, 0, 0, 0.3),
+    0 0 8px rgba($color-gold, 0.1);
+  pointer-events: none;
+}
+
+.hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14%;
+  height: 14%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgba($color-gold, 0.9) 0%,
+    rgba($color-gold, 0.6) 50%,
+    rgba($color-gold, 0.3) 100%
+  );
+  box-shadow:
+    0 0 12px rgba($color-gold, 0.3),
+    inset 0 1px 2px rgba(255, 255, 255, 0.3);
+  z-index: 2;
+}
+
+.pointer {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 20px;
+  background: linear-gradient(180deg, $color-gold 0%, rgba($color-gold, 0.7) 100%);
+  clip-path: polygon(50% 100%, 0 0, 100% 0);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+  z-index: 3;
+}
+
+@keyframes idleDrift {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinWheel {
+  0% {
+    transform: rotate(0deg);
+  }
+  15% {
+    transform: rotate(720deg);
+  }
+  100% {
+    transform: rotate(2160deg);
+  }
+}
+
+@keyframes ringGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 24px rgba($color-gold, 0.08),
+      inset 0 0 12px rgba($color-gold, 0.04);
+  }
+  50% {
+    box-shadow:
+      0 0 40px rgba($color-accent, 0.15),
+      inset 0 0 16px rgba($color-accent, 0.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel,
+  .outerRing {
+    animation: none !important;
+  }
+}

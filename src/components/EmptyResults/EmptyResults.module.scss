@@ -1,0 +1,26 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.empty {
+  @include glass-surface;
+  padding: 1.25rem 1.5rem;
+  border-radius: $radius-md;
+  text-align: center;
+  width: 100%;
+  box-shadow:
+    0 0 24px rgba($color-neon-magenta, 0.06),
+    $shadow-soft;
+
+  p {
+    color: $color-text-muted;
+    font-size: 0.9375rem;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+}
+
+.button {
+  @include secondary-button;
+  font-size: 0.8125rem;
+  padding: 0.65rem 1.25rem;
+}

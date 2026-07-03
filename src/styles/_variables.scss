@@ -1,0 +1,48 @@
+// Premium dark palette — luxury lounge, not gambling site
+$color-bg: #0d0d0f;
+$color-surface: #18181b;
+$color-surface-raised: #1f1f23;
+$color-surface-glass: rgba(24, 24, 27, 0.55);
+
+// Ravelry brand red (#EE6E62)
+$color-accent: #ee6e62;
+$color-accent-dim: #d85a4e;
+$color-accent-glow: rgba(238, 110, 98, 0.35);
+
+$color-gold: #d4af37;
+$color-gold-dim: rgba(212, 175, 55, 0.12);
+$color-gold-glow: rgba(212, 175, 55, 0.25);
+
+$color-neon-blue: #4d9fff;
+$color-neon-magenta: #c084fc;
+
+$color-text: #f5f5f5;
+$color-text-muted: #71717a;
+$color-text-subtle: #52525b;
+
+$font-display: var(--font-limelight), cursive;
+$font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+
+$radius-sm: 12px;
+$radius-md: 16px;
+$radius-lg: 20px;
+$radius-pill: 999px;
+
+$shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.35);
+$shadow-float: 0 24px 64px rgba(0, 0, 0, 0.45);
+$shadow-inner: inset 0 1px 0 rgba(255, 255, 255, 0.04), inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+
+$transition-fast: 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+$transition-medium: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+$transition-spring: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+$transition-slow: 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+
+$spin-duration: 3.2s;
+
+$grid-columns: 12;
+$grid-max: 1120px;
+$grid-gap: 1rem;
+
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 1024px;
+$breakpoint-wide: 1280px;

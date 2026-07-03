@@ -1,0 +1,229 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.page {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+.header {
+  @include grid-container;
+  text-align: center;
+  margin-bottom: 3rem;
+
+  > * {
+    grid-column: 1 / -1;
+  }
+}
+
+.title {
+  font-family: $font-display;
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+  color: $color-text;
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  font-size: 1.0625rem;
+  font-weight: 400;
+  color: $color-text-muted;
+  max-width: 42ch;
+  margin-inline: auto;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+}
+
+.heroGrid {
+  @include grid-container;
+  row-gap: 2.5rem;
+}
+
+.wheelStage {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 1rem 0 0.5rem;
+}
+
+.wheelGlow {
+  position: absolute;
+  width: min(420px, 80vw);
+  height: min(420px, 80vw);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba($color-accent, 0.15) 0%,
+    rgba($color-accent, 0.04) 40%,
+    transparent 70%
+  );
+  filter: blur(40px);
+  animation: wheelGlowPulse 6s ease-in-out infinite alternate;
+}
+
+.ctaStage {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+}
+
+.spinButton {
+  @include primary-button;
+  min-width: 200px;
+}
+
+.secondaryButton {
+  @include secondary-button;
+  min-width: 160px;
+}
+
+.filtersStage {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 720px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+.resultStage {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+  animation: revealResult 0.7s $transition-spring both;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  width: 100%;
+  max-width: 420px;
+
+  .spinButton,
+  .secondaryButton {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+.spinOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba($color-bg, 0.82);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+}
+
+.spinGlow {
+  position: absolute;
+  width: min(520px, 90vw);
+  height: min(520px, 90vw);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba($color-accent, 0.2) 0%,
+    transparent 65%
+  );
+  filter: blur(48px);
+  animation: spinGlowPulse 2s ease-in-out infinite alternate;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 4rem;
+  font-size: 0.8125rem;
+  color: $color-text-subtle;
+  letter-spacing: -0.01em;
+}
+
+@keyframes wheelGlowPulse {
+  0% {
+    opacity: 0.6;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes spinGlowPulse {
+  0% {
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes revealResult {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (min-width: $breakpoint-tablet) {
+  .page {
+    padding: 3.5rem 2rem 4rem;
+  }
+
+  .filtersStage {
+    grid-column: 3 / 11;
+  }
+
+  .resultStage {
+    grid-column: 2 / 12;
+  }
+}
+
+@media (min-width: $breakpoint-desktop) {
+  .heroGrid {
+    row-gap: 3rem;
+  }
+
+  .filtersStage {
+    grid-column: 4 / 10;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wheelGlow,
+  .spinGlow {
+    animation: none;
+  }
+
+  .resultStage {
+    animation: none;
+  }
+
+}

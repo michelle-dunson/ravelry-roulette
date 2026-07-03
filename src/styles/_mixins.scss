@@ -1,0 +1,176 @@
+@use "sass:color";
+@use "variables" as *;
+
+@mixin grid-container {
+  display: grid;
+  grid-template-columns: repeat($grid-columns, 1fr);
+  gap: $grid-gap;
+  max-width: $grid-max;
+  width: 100%;
+  margin-inline: auto;
+}
+
+@mixin glass-surface {
+  background: $color-surface-glass;
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
+  box-shadow: $shadow-float, $shadow-inner;
+}
+
+@mixin glow-ring($color: $color-accent-glow) {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 0 24px $color,
+    $shadow-soft;
+}
+
+@mixin primary-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.95rem 2.25rem;
+  font-family: $font-sans;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: $color-bg;
+  background: linear-gradient(180deg, color.adjust($color-accent, $lightness: 6%) 0%, $color-accent 100%);
+  border: none;
+  border-radius: $radius-pill;
+  cursor: pointer;
+  isolation: isolate;
+  transition:
+    transform $transition-fast,
+    box-shadow $transition-medium;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgba($color-accent, 0.8),
+      rgba($color-gold, 0.4),
+      rgba($color-accent, 0.6)
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity $transition-medium;
+    z-index: -1;
+  }
+
+  &:hover:not(:disabled) {
+    transform: scale(1.02);
+    box-shadow:
+      0 0 32px $color-accent-glow,
+      0 8px 24px rgba(0, 0, 0, 0.35);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 3px rgba($color-accent, 0.25),
+      0 0 24px $color-accent-glow;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+@mixin secondary-button {
+  @include primary-button;
+  color: $color-text;
+  background: rgba(255, 255, 255, 0.04);
+
+  &::before {
+    background: linear-gradient(
+      135deg,
+      rgba($color-gold, 0.5),
+      rgba(255, 255, 255, 0.1),
+      rgba($color-gold, 0.3)
+    );
+  }
+
+  &:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow:
+      0 0 24px $color-gold-glow,
+      0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+
+  &:focus-visible {
+    box-shadow:
+      0 0 0 3px rgba($color-gold, 0.2),
+      0 0 20px $color-gold-glow;
+  }
+}
+
+@mixin input-field {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-family: $font-sans;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: $color-text;
+  background: rgba(0, 0, 0, 0.35);
+  border: none;
+  border-radius: $radius-md;
+  box-shadow: $shadow-inner;
+  transition:
+    box-shadow $transition-fast,
+    background $transition-fast;
+
+  &::placeholder {
+    color: $color-text-subtle;
+  }
+
+  &:focus {
+    outline: none;
+    background: rgba(0, 0, 0, 0.45);
+    box-shadow:
+      $shadow-inner,
+      0 0 0 1px rgba($color-accent, 0.35),
+      0 0 16px rgba($color-accent, 0.12);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+@mixin label-text {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: $color-text-muted;
+  text-transform: none;
+}
+
+@mixin display-title {
+  font-family: $font-sans;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: $color-text;
+}
